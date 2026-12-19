@@ -1,0 +1,57 @@
+{
+  "name": "n8n-nodes-quicksop",
+  "version": "1.0.0",
+  "description": "Quick SOP nodes for n8n: SOPs, people, sign-offs, check sheets and skills, plus instant triggers.",
+  "license": "MIT",
+  "homepage": "https://quicksophq.com/integrations/n8n/",
+  "keywords": [
+    "n8n-community-node-package",
+    "quick sop",
+    "sop",
+    "training",
+    "checklist"
+  ],
+  "author": {
+    "name": "Remark Interactive",
+    "email": "support@quicksophq.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BoomChukkaLaka/n8n-nodes-quicksop.git"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "build:watch": "tsc --watch",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease",
+    "test": "npm run build && node --test test/*.test.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/QuickSopApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/QuickSop/QuickSop.node.js",
+      "dist/nodes/QuickSop/QuickSopTrigger.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "^1.6.5",
+    "eslint": "9.39.4",
+    "prettier": "3.8.3",
+    "release-it": "21.2.0",
+    "typescript": "5.9.3",
+    "n8n-workflow": "^1.82.0"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}
